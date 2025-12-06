@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NovaScale - SaaS Landing Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f5f7fb;
+            --text: #111827;
+            --muted: #6b7280;
+            --primary: #6366f1;
+            --primary-soft: #818cf8;
+            --accent: #14b8a6;
+            --card: #ffffff;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left, #e0e7ff, #f5f7fb);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* Header */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(16px);
+            background: linear-gradient(to bottom, rgba(245, 247, 251, 0.95), rgba(245, 247, 251, 0.8));
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.9rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background: conic-gradient(from 140deg, #6366f1, #22c55e, #06b6d4, #6366f1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.45);
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        .nav-links a {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(to right, #6366f1, #22c55e);
+            transition: width 0.2s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            padding: 0.55rem 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            color: var(--muted);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #4f46e5, #06b6d4);
+            color: white;
+            box-shadow: 0 14px 35px rgba(79, 70, 229, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 18px 45px rgba(79, 70, 229, 0.45);
+        }
+
+        /* Hero */
+
+        .hero {
+            padding: 3.5rem 0 3.75rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            background: rgba(209, 213, 219, 0.35);
+            border: 1px solid rgba(156, 163, 175, 0.4);
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: radial-gradient(circle, #22c55e, #15803d);
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 2.9vw, 2.6rem);
+            letter-spacing: -0.04em;
+            margin-bottom: 0.85rem;
+        }
+
+        .hero-title span {
+            background: linear-gradient(to right, #4f46e5, #22c55e);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 0.98rem;
+            color: var(--muted);
+            max-width: 420px;
+            margin-bottom: 1.7rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1.7rem;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .hero-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .dot-green {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #22c55e;
+        }
+
+        .hero-card {
+            background: radial-gradient(circle at top left, rgba(129, 140, 248, 0.28), rgba(15, 23, 42, 0.98));
+            border-radius: 32px;
+            padding: 1.6rem 1.5rem;
+            color: white;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.3rem;
+        }
+
+        .hero-card-title {
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        .hero-card-pill {
+            font-size: 0.75rem;
+            padding: 0.22rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .hero-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .hero-stat {
+            background: rgba(15, 23, 42, 0.65);
+            border-radius: 18px;
+            padding: 0.85rem;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #9ca3af;
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-value {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .stat-chip {
+            margin-top: 0.25rem;
+            font-size: 0.7rem;
+            color: #bbf7d0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .stat-chip span {
+            font-size: 0.8rem;
+        }
+
+        .hero-chart {
+            margin-top: 0.6rem;
+            height: 110px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.1));
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-line {
+            position: absolute;
+            inset: 20px 16px 16px 12px;
+            border-radius: 999px;
+            background: linear-gradient(to right, rgba(34, 197, 94, 0.1), rgba(56, 189, 248, 0.6));
+        }
+
+        .chart-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #22c55e;
+            box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.3);
+        }
+
+        .chart-dot.dot-1 { bottom: 22px; left: 20%; }
+        .chart-dot.dot-2 { bottom: 45px; left: 45%; }
+        .chart-dot.dot-3 { bottom: 30px; left: 70%; }
+
+        /* Features */
+
+        section {
+            padding: 2.8rem 0;
+        }
+
+        .section-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--muted);
+            margin-bottom: 0.45rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.7rem;
+            letter-spacing: -0.03em;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 0.9rem;
+            max-width: 430px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.5rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .feature-card {
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            padding: 1.1rem;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border 0.15s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-soft);
+            border-color: rgba(79, 70, 229, 0.6);
+        }
+
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: radial-gradient(circle, #eef2ff, #e0f2fe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-title {
+            font-size: 0.98rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-text {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* Pricing */
+
+        .pricing-wrapper {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 26px;
+            padding: 1.8rem 1.5rem;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.3rem;
+        }
+
+        .pricing-card {
+            background: #f9fafb;
+            border-radius: 20px;
+            padding: 1.2rem 1.1rem;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border 0.15s ease, background 0.15s ease;
+        }
+
+        .pricing-card.highlight {
+            background: radial-gradient(circle at top left, #4f46e5, #0ea5e9);
+            border-color: transparent;
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 22px 55px rgba(79, 70, 229, 0.65);
+        }
+
+        .pricing-name {
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .pricing-tagline {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .pricing-card.highlight .pricing-tagline {
+            color: rgba(226, 232, 240, 0.9);
+        }
+
+        .pricing-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .pricing-cycle {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .pricing-card.highlight .pricing-cycle {
+            color: rgba(226, 232, 240, 0.9);
+        }
+
+        .pricing-features {
+            list-style: none;
+            font-size: 0.8rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .pricing-features span {
+            font-size: 0.75rem;
+        }
+
+        .check {
+            width: 16px;
+            height: 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .pricing-card.highlight .check {
+            border-color: rgba(226, 232, 240, 0.8);
+        }
+
+        .pricing-btn {
+            width: 100%;
+            border-radius: 999px;
+            padding: 0.6rem 0.8rem;
+            font-size: 0.85rem;
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            background: white;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+        }
+
+        .pricing-card.highlight .pricing-btn {
+            background: rgba(15, 23, 42, 0.9);
+            border-color: transparent;
+            color: white;
+        }
+
+        .pricing-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+        }
+
+        /* Testimonials */
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .testimonial-card {
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            padding: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .testimonial-text {
+            margin-bottom: 0.9rem;
+            color: var(--muted);
+        }
+
+        .testimonial-user {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .user-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        /* CTA */
+
+        .cta {
+            margin: 3rem 0 2.5rem;
+        }
+
+        .cta-inner {
+            border-radius: 26px;
+            padding: 1.9rem 1.6rem;
+            background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .cta-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .cta-text {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .cta-secondary {
+            background: transparent;
+            border-radius: 999px;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            color: white;
+            padding: 0.55rem 1.2rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(15, 23, 42, 0.15);
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid rgba(148, 163, 184, 0.3);
+            padding: 1.2rem 0 1.5rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 0.9rem;
+        }
+
+        .footer-links a {
+            cursor: pointer;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 960px) {
+            .hero-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero-card {
+                margin-top: 0.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .pricing-grid {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+
+            .testimonials-grid {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+
+            .cta-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 2.5rem;
+            }
+
+            section {
+                padding: 2.3rem 0;
+            }
+
+            .features-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav">
+        <div class="logo">
+            <div class="logo-mark">N</div>
+            <div class="logo-text">NovaScale</div>
+        </div>
+        <nav class="nav-links">
+            <a data-scroll="#features">Features</a>
+            <a data-scroll="#product">Product</a>
+            <a data-scroll="#pricing">Pricing</a>
+            <a data-scroll="#testimonials">Stories</a>
+        </nav>
+        <div class="nav-cta">
+            <button class="btn btn-outline">Log in</button>
+            <button class="btn btn-primary">Get started</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    <span>Trusted by modern teams</span>
+                </div>
+                <h1 class="hero-title">
+                    Build smarter,<br>
+                    <span>launch faster.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    NovaScale helps you automate workflows, track metrics in real time, and scale your SaaS
+                    without the usual chaos.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary">Start free trial</button>
+                    <button class="btn btn-outline">Watch demo</button>
+                </div>
+                <div class="hero-meta">
+                    <span><span class="dot-green"></span> Live uptime monitoring</span>
+                    <span>7 day free trial – no card required</span>
+                </div>
+            </div>
+
+            <div>
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <div>
+                            <div class="hero-card-title">Workspace overview</div>
+                            <div style="font-size: 0.8rem; color: #9ca3af;">Last 30 days</div>
+                        </div>
+                        <div class="hero-card-pill">Real-time sync</div>
+                    </div>
+
+                    <div class="hero-stats-grid">
+                        <div class="hero-stat">
+                            <div class="stat-label">Active projects</div>
+                            <div class="stat-value">42</div>
+                            <div class="stat-chip">
+                                <span>▲ 18%</span>
+                            </div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="stat-label">Automation runs</div>
+                            <div class="stat-value">12.4k</div>
+                            <div class="stat-chip">
+                                <span>▲ 32%</span>
+                            </div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="stat-label">Avg. response time</div>
+                            <div class="stat-value">184ms</div>
+                            <div class="stat-chip">
+                                <span>▼ 21%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-chart">
+                        <div class="chart-line"></div>
+                        <div class="chart-dot dot-1"></div>
+                        <div class="chart-dot dot-2"></div>
+                        <div class="chart-dot dot-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">Features</div>
+                    <h2 class="section-title">Everything you need in one place</h2>
+                    <p class="section-subtitle">
+                        Automate repetitive work, keep your team in sync, and track performance across your
+                        entire product.
+                    </p>
+                </div>
+                <div>
+                    <button class="btn btn-outline">View full feature list</button>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">Smart automations</div>
+                    <p class="feature-text">
+                        Trigger custom workflows based on real user behavior and product events.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Unified analytics</div>
+                    <p class="feature-text">
+                        Bring product, billing, and marketing data into one clean dashboard.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔁</div>
+                    <div class="feature-title">Real-time sync</div>
+                    <p class="feature-text">
+                        Keep every tool and team in sync with bi-directional data pipelines.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-title">Enterprise security</div>
+                    <p class="feature-text">
+                        SOC 2 ready, SSO, audit logs and granular access controls out of the box.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product preview -->
+    <section id="product">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">Product</div>
+                    <h2 class="section-title">A control center for your SaaS</h2>
+                    <p class="section-subtitle">
+                        See key metrics, active automations and customer journeys in a single, high-level view.
+                    </p>
+                </div>
+            </div>
+
+            <div style="
+                background: white;
+                border-radius: 24px;
+                padding: 1.4rem 1.3rem;
+                border: 1px solid rgba(148, 163, 184, 0.35);
+                box-shadow: var(--shadow-soft);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                    <div style="display:flex;gap:0.4rem;">
+                        <span style="width:10px;height:10px;border-radius:999px;background:#f97373;"></span>
+                        <span style="width:10px;height:10px;border-radius:999px;background:#facc15;"></span>
+                        <span style="width:10px;height:10px;border-radius:999px;background:#4ade80;"></span>
+                    </div>
+                    <div style="font-size:0.8rem;color:var(--muted);">app.novascale.io</div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:220px minmax(0,1fr);gap:1.2rem;align-items:flex-start;">
+                    <div style="border-right:1px solid rgba(209,213,219,0.8);padding-right:1rem;">
+                        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.6rem;">Projects</div>
+                        <div style="display:flex;flex-direction:column;gap:0.45rem;">
+                            <div style="padding:0.4rem 0.5rem;border-radius:10px;background:#eff6ff;font-size:0.82rem;">
+                                Core platform
+                            </div>
+                            <div style="padding:0.4rem 0.5rem;border-radius:10px;background:#f9fafb;font-size:0.82rem;">
+                                Billing revamp
+                            </div>
+                            <div style="padding:0.4rem 0.5rem;border-radius:10px;background:#f9fafb;font-size:0.82rem;">
+                                Onboarding v3
+                            </div>
+                            <div style="padding:0.4rem 0.5rem;border-radius:10px;background:#f9fafb;font-size:0.82rem;">
+                                Partner integrations
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
+                            <div style="font-size:0.9rem;font-weight:600;">Core platform overview</div>
+                            <div style="font-size:0.78rem;color:var(--muted);">Last updated · 2 min ago</div>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.8rem;margin-bottom:1rem;">
+                            <div style="background:#f9fafb;border-radius:14px;padding:0.65rem;">
+                                <div style="font-size:0.75rem;color:var(--muted);">Active users</div>
+                                <div style="font-size:1.05rem;font-weight:600;">8,420</div>
+                                <div style="font-size:0.7rem;color:#16a34a;margin-top:0.16rem;">▲ 24%</div>
+                            </div>
+                            <div style="background:#f9fafb;border-radius:14px;padding:0.65rem;">
+                                <div style="font-size:0.75rem;color:var(--muted);">Churn</div>
+                                <div style="font-size:1.05rem;font-weight:600;">1.8%</div>
+                                <div style="font-size:0.7rem;color:#16a34a;margin-top:0.16rem;">▼ 9%</div>
+                            </div>
+                            <div style="background:#f9fafb;border-radius:14px;padding:0.65rem;">
+                                <div style="font-size:0.75rem;color:var(--muted);">Net revenue</div>
+                                <div style="font-size:1.05rem;font-weight:600;">$128k</div>
+                                <div style="font-size:0.7rem;color:#16a34a;margin-top:0.16rem;">▲ 31%</div>
+                            </div>
+                        </div>
+
+                        <div style="height:120px;border-radius:14px;border:1px dashed rgba(148,163,184,0.7);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--muted);">
+                            Customer journeys, cohorts and events timeline placeholder
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">Pricing</div>
+                    <h2 class="section-title">Simple plans for growing teams</h2>
+                    <p class="section-subtitle">
+                        Start small and upgrade as you scale. Cancel anytime, no hidden fees.
+                    </p>
+                </div>
+                <div>
+                    <span style="font-size:0.85rem;color:var(--muted);">Monthly billing · Annual discounts available</span>
+                </div>
+            </div>
+
+            <div class="pricing-wrapper">
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div>
+                            <div class="pricing-name">Starter</div>
+                            <div class="pricing-tagline">For early projects and prototypes</div>
+                            <div class="pricing-price">$19</div>
+                            <div class="pricing-cycle">per month</div>
+                            <ul class="pricing-features">
+                                <li><span class="check">✓</span><span>Up to 2 projects</span></li>
+                                <li><span class="check">✓</span><span>Basic automations</span></li>
+                                <li><span class="check">✓</span><span>Email support</span></li>
+                            </ul>
+                        </div>
+                        <button class="pricing-btn">Get Starter</button>
+                    </div>
+
+                    <div class="pricing-card highlight" data-main-plan>
+                        <div>
+                            <div class="pricing-name">Growth</div>
+                            <div class="pricing-tagline">Best for growing SaaS teams</div>
+                            <div class="pricing-price">$49</div>
+                            <div class="pricing-cycle">per month</div>
+                            <ul class="pricing-features">
+                                <li><span class="check">✓</span><span>Unlimited projects</span></li>
+                                <li><span class="check">✓</span><span>Advanced automations</span></li>
+                                <li><span class="check">✓</span><span>Team workspaces</span></li>
+                                <li><span class="check">✓</span><span>Priority support</span></li>
+                            </ul>
+                        </div>
+                        <button class="pricing-btn">Choose Growth</button>
+                    </div>
+
+                    <div class="pricing-card">
+                        <div>
+                            <div class="pricing-name">Scale</div>
+                            <div class="pricing-tagline">For large teams and enterprises</div>
+                            <div class="pricing-price">Custom</div>
+                            <div class="pricing-cycle">Talk to sales</div>
+                            <ul class="pricing-features">
+                                <li><span class="check">✓</span><span>Custom integrations</span></li>
+                                <li><span class="check">✓</span><span>Dedicated CSM</span></li>
+                                <li><span class="check">✓</span><span>Enterprise SLAs</span></li>
+                            </ul>
+                        </div>
+                        <button class="pricing-btn">Contact sales</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <div class="section-label">Stories</div>
+                    <h2 class="section-title">Teams that run on NovaScale</h2>
+                    <p class="section-subtitle">
+                        Product, operations and growth teams use NovaScale to align on the same metrics and workflows.
+                    </p>
+                </div>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        “We replaced three tools with NovaScale and finally have a single source of truth for our SaaS.”
+                    </p>
+                    <div class="testimonial-user">
+                        <div class="avatar">AM</div>
+                        <div>
+                            <div class="user-name">Alex Martinez</div>
+                            <div class="user-role">Head of Product, Looply</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        “The automations alone save us dozens of hours every week. Our ops team lives in NovaScale.”
+                    </p>
+                    <div class="testimonial-user">
+                        <div class="avatar">SR</div>
+                        <div>
+                            <div class="user-name">Sarah Reed</div>
+                            <div class="user-role">Operations Lead, Northwind</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        “From sign ups to churn, every metric is in one dashboard. It changed how we build and ship.”
+                    </p>
+                    <div class="testimonial-user">
+                        <div class="avatar">JT</div>
+                        <div>
+                            <div class="user-name">James Taylor</div>
+                            <div class="user-role">Founder, Metricly</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-inner">
+                <div>
+                    <div class="cta-title">Ready to scale your SaaS?</div>
+                    <p class="cta-text">
+                        Launch in days, not months. Start with a free workspace and invite your team when you are ready.
+                    </p>
+                </div>
+                <div class="cta-actions">
+                    <button class="btn btn-primary">Start free trial</button>
+                    <button class="cta-secondary">Book a live demo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>© NovaScale – Demo project built as a frontend portfolio example.</div>
+        <div class="footer-links">
+            <a>Privacy</a>
+            <a>Terms</a>
+            <a>Support</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Smooth scroll for nav links
+    document.querySelectorAll("[data-scroll]").forEach(function (link) {
+        link.addEventListener("click", function () {
+            var target = document.querySelector(this.getAttribute("data-scroll"));
+            if (!target) return;
+            window.scrollTo({
+                top: target.offsetTop - 80,
+                behavior: "smooth"
+            });
+        });
+    });
+
+    // Highlight middle pricing card on click
+    const pricingCards = document.querySelectorAll(".pricing-card");
+    pricingCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+            pricingCards.forEach(function (c) {
+                c.classList.remove("highlight");
+            });
+            this.classList.add("highlight");
+        });
+    });
+</script>
+
+</body>
+</html>
